@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #fff6f4;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Left Side Styling */
+.left-section {
+  width: 50%;
+  background: linear-gradient(to bottom right, #fce8e5, #fdf1ee);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+  background-image: url('img/bglable.jpg'); /* You can replace this with your own */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  text-align: center;
+
+}
+
+.left-section h2 {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #222;
+}
+
+.left-section .tagline {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #444;
+  text-transform: uppercase;
+}
+
+.left-section h1 {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.left-section .subtext {
+  font-size: 18px;
+  color: #b0725f;
+  margin-bottom: 10px;
+}
+
+.left-section .description {
+  font-size: 14px;
+  color: #555;
+  max-width: 350px;
+}
+
+.left-section > h2{
+    margin-top: -450px;
+}
+
+/* Right Side Styling */
+.right-section {
+  width: 50%;
+  background-color: #f0e0d9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.right-section h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.right-section p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+form {
+  width: 100%;
+  max-width: 350px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+.password-group i {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  color: #999;
+  cursor: pointer;
+}
+
+.signup-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #9a5c3a;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.signup-btn:hover {
+  background-color: #bf8e73;
+}
+
+.login-link {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #555;
+  text-align: center;
+}
+
+.login-link a {
+  color: #eb5d5d;
+  text-decoration: none;
+  font-weight: bold;
+}

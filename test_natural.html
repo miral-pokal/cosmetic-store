@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test Natural Add to Cart</title>
+  <style>
+    .add-btn {
+      background: #a55f37;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: #c3825c;
+    }
+
+    .cart-icon {
+      position: relative;
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #e74c3c;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .add-to-cart-success {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #27ae60;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+    }
+
+    .add-to-cart-success.show {
+      transform: translateX(0);
+    }
+
+    body {
+      background: #333;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .product-card {
+      background: #555;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 8px;
+      max-width: 300px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #a55f37;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Test Natural Add to Cart Functionality</h1>
+
+  <!-- Shopping Cart Icon -->
+  <div style="text-align: right; margin: 20px;">
+    <a href="cart.php" class="cart-icon" title="Shopping Cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </div>
+
+  <!-- Test Product -->
+  <div class="product-card">
+    <h3>NATURAL FOUNDATION</h3>
+    <p class="price">₹175</p>
+    <button class="add-btn" onclick="addToCart('NAT001', 'NATURAL FOUNDATION', 175, 'img/natural1.png')">ADD TO BAG</button>
+  </div>
+
+  <!-- Success Notification -->
+  <div class="add-to-cart-success" id="successNotification">
+    <i class="fas fa-check-circle"></i> Product added to cart successfully!
+  </div>
+
+  <script>
+    // Function to add product to cart
+    function addToCart(productId, productName, productPrice, productImage) {
+      console.log('Adding to cart:', productId, productName, productPrice, productImage);
+      
+      const formData = new FormData();
+      formData.append('product_id', productId);
+      formData.append('product_name', productName);
+      formData.append('product_price', productPrice);
+      formData.append('product_image', productImage);
+      formData.append('quantity', 1);
+
+      fetch('add_to_cart.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => {
+        console.log('Response received:', response);
+        return response.json();
+      })
+      .then(data => {
+        console.log('Data received:', data);
+        if (data.success) {
+          // Update cart count
+          document.getElementById('cartCount').textContent = data.cart_count;
+          
+          // Show success notification
+          showSuccessNotification();
+          
+          // Update cart count in localStorage for persistence
+          localStorage.setItem('cartCount', data.cart_count);
+        } else {
+          alert('Error: ' + data.message);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Error adding product to cart: ' + error.message);
+      });
+    }
+
+    // Function to show success notification
+    function showSuccessNotification() {
+      const notification = document.getElementById('successNotification');
+      notification.classList.add('show');
+      
+      // Hide notification after 3 seconds
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    // Load cart count on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Page loaded, checking cart count...');
+      // Check if there's a cart count in localStorage
+      const savedCartCount = localStorage.getItem('cartCount');
+      
+      // If no saved count or count is 0, check if we need to reset it
+      if (!savedCartCount || savedCartCount === '0') {
+        // Reset cart count to 0 if no saved count
+        localStorage.setItem('cartCount', '0');
+        document.getElementById('cartCount').textContent = '0';
+      } else {
+        // Use saved count
+        document.getElementById('cartCount').textContent = savedCartCount;
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+

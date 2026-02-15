@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Page</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+      <!-- Top banner -->
+  <div class="top-banner">
+    <p>SHOP OUR NEWEST COLLECTION ON ELIXBEAUTY</p>
+  </div>  
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="index.php">HOME</a></li>
+        <li><a href="makeup.php">MAKEUP</a></li>
+        <li><a href="blog.html">BEAUTY CLUB</a></li>
+        <li><a href="natural.html">NATURAL</a></li>
+        <li><a href="aboutus.html">ABOUT</a></li>
+      </ul>
+
+      <h1 class="logo">ELIXBEAUTY</h1>
+
+      <ul class="nav-links right">
+      
+        <li><a href="face.html">FACE</a></li>
+        <li><a href="hair.html">HAIR</a></li>
+        <li class="icons">
+          <a href="#"><i class="fab fa-etsy"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="contact-form">
+      <h1>Contact</h1>
+      
+      <!-- PHP Messages Display -->
+      <div id="messages"></div>
+      
+      <form action="contact.html" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <div class="contact-info">
+      <div class="info-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Email Icon"/>
+        <div>
+          <h3>Email</h3>
+          <p>miralpokal2006@gmail.com</p>
+          <p>mnsvihirpra7@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Phone Icon"/>
+        <div>
+          <h3>Phone</h3>
+          <p>(255) 352-6258</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Address Icon"/>
+        <div>
+          <h3>Address</h3>
+          <p>1234 Divi St. #1000, San Francisco, CA 94220</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png" alt="Clock Icon"/>
+        <div>
+          <h3>Hours</h3>
+          <p>Monday – Friday: 11 am – 9:00 pm<br/>Saturday – Sunday: 11 am – 5:00 pm</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <footer class="footer">
+  <div class="footer-container">
+    <div class="subscribe-section">
+      <h4>SUBSCRIBE</h4>
+      <p>Be the first to know about new collections & exclusive offers.</p>
+      <div class="subscribe-form">
+        <input type="email" placeholder="Type your email…" />
+        <button>SUBSCRIBE</button>
+      </div>
+    </div>
+
+    <div class="links-section">
+      <h4>OUR PAGES</h4>
+      <ul>
+        <li><a href="index.php">home</a></li>
+        <li><a href="makeup.php">makeup</a></li>
+        <li><a href="blog.html">beauty club</a></li>
+        <li><a href="natural.html">natural</a></li>
+        <li><a href="aboutus.html">About</a></li>
+       
+      </ul>
+    </div>
+
+    <div class="contact-section">
+      <h4>CONTACT</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Designed with M&M</p>
+  </div>
+</footer>
+
+<script>
+// Check for success/error messages in URL parameters
+function getUrlParameter(name) {
+    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+    var results = regex.exec(location.search);
+    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+}
+
+// Display messages if they exist
+window.onload = function() {
+    var success = getUrlParameter('success');
+    var error = getUrlParameter('error');
+    var messagesDiv = document.getElementById('messages');
+    
+    if (success) {
+        messagesDiv.innerHTML = '<div style="background: #e8f5e8; color: green; padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid #4caf50;">' + success + '</div>';
+    }
+    
+    if (error) {
+        messagesDiv.innerHTML = '<div style="background: #ffebee; color: red; padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid #f44336;">' + error + '</div>';
+    }
+};
+</script>
+</body>
+</html>

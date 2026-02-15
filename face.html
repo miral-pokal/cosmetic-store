@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Face collections</title>
+</head>
+<style>
+    .add-btn {
+  background: #a55f37;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #c3825c;
+}
+
+.cart-icon {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #e74c3c;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.add-to-cart-success {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #27ae60;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  transform: translateX(400px);
+  transition: transform 0.3s ease;
+}
+
+.add-to-cart-success.show {
+  transform: translateX(0);
+}
+</style>
+<body>
+      <!-- Top banner -->
+  <div class="top-banner">
+    <p>SHOP OUR NEWEST COLLECTION ON ELIXBEAUTY</p>
+  </div>  
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="index.php">HOME</a></li>
+        <li><a href="makeup.php">MAKEUP</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="natural.html">NATURAL</a></li>
+        <li><a href="aboutus.html">ABOUT</a></li>
+      </ul>
+
+      <h1 class="logo">ELIXBEAUTY</h1>
+
+      <ul class="nav-links right">
+        <li><a href="face.html">FACE</a></li>
+        <li><a href="hair.html">HAIR</a></li>
+        <li class="icons">
+          <a href="#"><i class="fab fa-etsy"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="cart.php" class="cart-icon" title="Shopping Cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+   <div class="product-list">
+
+    <div class="product">
+      <div class="save-tag">SAVE 50%</div>
+      <img src="img/face1.png" alt="SPF 50 Sunscreen">
+      <div class="product-title">GRAND FINALE MATTE SETTING MIST</div>
+      <div class="price">Rs. 374.00 <span class="old-price">Rs. 700.00</span></div>
+      <div class="rating">
+        ★★★★☆ (9)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE001', 'GRAND FINALE MATTE SETTING MIST', 374, 'img/face1.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <img src="img/face2.png" alt="Matte Setting Mist">
+      <div class="product-title">CITRUS GOT REAL DAILY MOISTURIZER</div>
+      <div class="price">Rs. 749.00</div>
+      <div class="rating">
+        ★★★★★ (10)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE002', 'CITRUS GOT REAL DAILY MOISTURIZER', 749, 'img/face2.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <img src="img/face3.png" alt="Citrus Moisturizer">
+      <div class="product-title">SET THE TONE TINTED >>> POWDER</div>
+      <div class="price">Rs. 749.00</div>
+      <div class="rating">
+        ★★★★★ (23)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE003', 'SET THE TONE TINTED >>> POWDER', 749, 'img/face3.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <img src="img/face4.png" alt="Highlighting Setting Mist">
+      <div class="product-title">MAGIC WAND WATERPROOF CONCEALER</div>
+      <div class="price">Rs. 849.00</div>
+      <div class="rating">
+        ★★★★★ (13)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE004', 'MAGIC WAND WATERPROOF CONCEALER', 849, 'img/face4.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <div class="save-tag">SAVE 50%</div>
+      <img src="img/face5.png" alt="SPF 50 Sunscreen">
+      <div class="product-title">FACE FWD >> CORRECTER STICK</div>
+      <div class="price">Rs. 174.00 <span class="old-price">Rs. 799.00</span></div>
+      <div class="rating">
+        ★★★★☆ (9)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE005', 'FACE FWD >> CORRECTER STICK', 174, 'img/face5.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <img src="img/face6.png" alt="Matte Setting Mist">
+      <div class="product-title">GRAND FINALE HIGHLIGHTING SETTING MIST</div>
+      <div class="price">Rs. 749.00</div>
+      <div class="rating">
+        ★★★★★ (10)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE006', 'GRAND FINALE HIGHLIGHTING SETTING MIST', 749, 'img/face6.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <img src="img/face7.png" alt="Citrus Moisturizer">
+      <div class="product-title">FACE FWD >> PRIMER STICK</div>
+      <div class="price">Rs. 799.00</div>
+      <div class="rating">
+        ★★★★★ (23)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE007', 'FACE FWD >> PRIMER STICK', 799, 'img/face7.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <img src="img/face8.png" alt="Highlighting Setting Mist">
+      <div class="product-title">POWDER PLAY BANANA COMPACT</div>
+      <div class="price">Rs. 649.00</div>
+      <div class="rating">
+        ★★★★★ (13)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE008', 'POWDER PLAY BANANA COMPACT', 649, 'img/face8.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <div class="save-tag">SAVE 50%</div>
+      <img src="img/face9.png" alt="SPF 50 Sunscreen">
+      <div class="product-title">AQUAHOLIC PRIMING MOSISURIZER</div>
+      <div class="price">Rs. 649.00 <span class="old-price">Rs. 1999.00</span></div>
+      <div class="rating">
+        ★★★★☆ (9)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE009', 'AQUAHOLIC PRIMING MOSISURIZER', 649, 'img/face9.png')">ADD TO BAG </button>
+    </div>
+
+    <div class="product">
+      <img src="img/face10.png" alt="Matte Setting Mist">
+      <div class="product-title">BASE OF GLORY PORE MINIMIZE PRIMER</div>
+      <div class="price">Rs. 849.00</div>
+      <div class="rating">
+        ★★★★★ (10)
+      </div>
+      <button class="add-btn" onclick="addToCart('FACE010', 'BASE OF GLORY PORE MINIMIZE PRIMER', 849, 'img/face10.png')">ADD TO BAG </button>
+    </div>
+    
+
+  </div>
+
+   <footer class="footer">
+  <div class="footer-container">
+    <div class="subscribe-section">
+      <h4>SUBSCRIBE</h4>
+      <p>Be the first to know about new collections & exclusive offers.</p>
+      <div class="subscribe-form">
+        <input type="email" placeholder="Type your email…" />
+        <button>SUBSCRIBE</button>
+      </div>
+    </div>
+
+    <div class="links-section">
+      <h4>OUR PAGES</h4>
+      <ul>
+        <li><a href="index.php">home</a></li>
+        <li><a href="makeup.php">makeup</a></li>
+        <li><a href="blog.html">beauty club</a></li>
+        <li><a href="natural.html">natural</a></li>
+        <li><a href="aboutus.html">About</a></li>
+        
+      </ul>
+    </div>
+
+    <div class="contact-section">
+      <h4>CONTACT</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Designed with M&M</p>
+  </div>
+</footer>
+
+<!-- Success Notification -->
+<div class="add-to-cart-success" id="successNotification">
+  <i class="fas fa-check-circle"></i> Product added to cart successfully!
+</div>
+
+<script>
+  // Function to add product to cart
+  function addToCart(productId, productName, productPrice, productImage) {
+    const formData = new FormData();
+    formData.append('product_id', productId);
+    formData.append('product_name', productName);
+    formData.append('product_price', productPrice);
+    formData.append('product_image', productImage);
+    formData.append('quantity', 1);
+
+    fetch('add_to_cart.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        // Update cart count
+        document.getElementById('cartCount').textContent = data.cart_count;
+        
+        // Show success notification
+        showSuccessNotification();
+        
+        // Update cart count in localStorage for persistence
+        localStorage.setItem('cartCount', data.cart_count);
+      } else {
+        alert('Error: ' + data.message);
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Error adding product to cart');
+    });
+  }
+
+  // Function to show success notification
+  function showSuccessNotification() {
+    const notification = document.getElementById('successNotification');
+    notification.classList.add('show');
+    
+    // Hide notification after 3 seconds
+    setTimeout(() => {
+      notification.classList.remove('show');
+    }, 3000);
+  }
+
+  // Load cart count on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    // Check if there's a cart count in localStorage
+    const savedCartCount = localStorage.getItem('cartCount');
+    
+    // If no saved count or count is 0, check if we need to reset it
+    if (!savedCartCount || savedCartCount === '0') {
+      // Reset cart count to 0 if no saved count
+      localStorage.setItem('cartCount', '0');
+      document.getElementById('cartCount').textContent = '0';
+    } else {
+      // Use saved count
+      document.getElementById('cartCount').textContent = savedCartCount;
+    }
+  });
+</script>
+
+</body>
+</html>
